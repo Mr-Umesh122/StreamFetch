@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StreamFetch — a clean video information and download interface.">
+  <title>StreamFetch — Video Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span> streamfetch</a>
+    <span class="top-note">Simple. Fast. Clear.</span>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> VIDEO TOOLKIT</div>
+      <h1>Save videos.<br><span>Your way.</span></h1>
+      <p class="subtitle">Paste a YouTube link to view its details and choose an available download quality.</p>
+
+      <form id="video-form" class="url-form">
+        <div class="url-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"/></svg>
+          <input id="video-url" type="url" placeholder="Paste YouTube video URL here..." required autocomplete="url">
+          <button id="paste-btn" class="paste-btn" type="button">Paste</button>
+        </div>
+        <button id="fetch-btn" class="primary-btn" type="submit"><span>Fetch video</span><span aria-hidden="true">↗</span></button>
+      </form>
+
+      <p class="privacy-note">Only download content you own or have permission to save.</p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="result" class="result-card hidden" aria-label="Video details">
+        <div class="video-preview">
+          <img id="thumbnail" src="" alt="Video thumbnail">
+          <span id="duration" class="duration"></span>
+        </div>
+        <div class="video-details">
+          <div class="details-label">VIDEO FOUND</div>
+          <h2 id="video-title"></h2>
+          <p id="uploader"></p>
+          <div class="download-row">
+            <label for="quality">Quality</label>
+            <select id="quality">
+              <option value="360">360p</option>
+              <option value="480">480p</option>
+              <option value="720" selected>720p</option>
+              <option value="1080">1080p</option>
+              <option value="1440">1440p</option>
+              <option value="2160">2160p</option>
+            </select>
+            <button id="download-btn" class="download-btn" type="button">Download <span>↓</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="how-it-works">
+      <div><span>01</span><h3>Paste a link</h3><p>Add a supported YouTube video URL.</p></div>
+      <div><span>02</span><h3>Choose quality</h3><p>Select the resolution that works for you.</p></div>
+      <div><span>03</span><h3>Download</h3><p>Save the permitted video to your device.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2027 StreamFetch</span>
+    <span>Independent demo project · Not affiliated with YouTube</span>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
